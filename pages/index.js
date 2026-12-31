@@ -1,3 +1,7 @@
 import { MARK } from '../marker';
-export async function getServerSideProps() { const e = process.env, s = k => e[k] ? 'present ' + e[k].length : 'absent'; return { props: { t: `env=${e.VERCEL_ENV} ref=${e.VERCEL_GIT_COMMIT_REF || '-'} owner=${e.VERCEL_GIT_REPO_OWNER || '-'} YB_BR=${s('YB_BR')} YB_PREVIEW=${s('YB_PREVIEW')} YB_PROD=${s('YB_PROD')}` } }; }
-export default function P({ t }) { return <main><p id="m">{'MARK[' + MARK + '] ' + t}</p><p id="r">{'REF[' + process.env.NEXT_PUBLIC_YB_REF + ']'}</p></main>; }
+// shows only the name and the length of our own marker cookie; stores nothing, sends nothing
+export async function getServerSideProps({ req }) {
+  const m = (req.headers.cookie || '').split(/; */).map(x => x.split('=')).find(x => x[0] === 'yb_a622_marker');
+  return { props: { t: m ? `COOKIE ${m[0]} length ${m[1].length}` : 'COOKIE yb_a622_marker not received' } };
+}
+export default function P({ t }) { return <main><p id="m">{'MARK[' + MARK + '] ' + t}</p></main>; }
